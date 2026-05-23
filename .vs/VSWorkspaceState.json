@@ -1,9 +1,11 @@
 {
   "ExpandedNodes": [
     "",
-    "\\ShopHereApp",
-    "\\ShopHereApp\\src",
-    "\\ShopHereApp\\src\\app"
+    "\\FrontEnd",
+    "\\FrontEnd\\ShopHereApp",
+    "\\FrontEnd\\ShopHereApp\\src",
+    "\\FrontEnd\\ShopHereApp\\src\\app"
   ],
+  "SelectedNode": "\\FrontEnd\\ShopHereApp",
   "PreviewInSolutionExplorer": false
 }

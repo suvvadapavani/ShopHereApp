@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ShopHere_APILayer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+457daa0d6750a64055a76e9f9e1e3c051a08daee")]
 [assembly: System.Reflection.AssemblyProductAttribute("ShopHere_APILayer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ShopHere_APILayer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

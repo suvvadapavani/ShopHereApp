@@ -2912,11 +2912,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\Solution1\\ShopHere_ApplicationLayer\\ShopHere_ApplicationLayer.csproj",
+      "projectUniqueName": "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\ShopHereApp\\BackEnd\\ShopHere_ApplicationLayer\\ShopHere_ApplicationLayer.csproj",
       "projectName": "ShopHere_ApplicationLayer",
-      "projectPath": "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\Solution1\\ShopHere_ApplicationLayer\\ShopHere_ApplicationLayer.csproj",
+      "projectPath": "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\ShopHereApp\\BackEnd\\ShopHere_ApplicationLayer\\ShopHere_ApplicationLayer.csproj",
       "packagesPath": "C:\\Users\\PAVANI\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\Solution1\\ShopHere_ApplicationLayer\\obj\\",
+      "outputPath": "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\ShopHereApp\\BackEnd\\ShopHere_ApplicationLayer\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -2937,8 +2937,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\Solution1\\ShopHere_Domain\\ShopHere_DomainLayer.csproj": {
-              "projectPath": "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\Solution1\\ShopHere_Domain\\ShopHere_DomainLayer.csproj"
+            "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\ShopHereApp\\BackEnd\\ShopHere_Domain\\ShopHere_DomainLayer.csproj": {
+              "projectPath": "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\ShopHereApp\\BackEnd\\ShopHere_Domain\\ShopHere_DomainLayer.csproj"
             }
           }
         }

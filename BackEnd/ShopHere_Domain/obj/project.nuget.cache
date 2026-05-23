@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "bDbwZHjCNSM=",
+  "dgSpecHash": "b1fT3jp3B5U=",
   "success": true,
-  "projectFilePath": "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\Solution1\\ShopHere_Domain\\ShopHere_DomainLayer.csproj",
+  "projectFilePath": "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\ShopHereApp\\BackEnd\\ShopHere_Domain\\ShopHere_DomainLayer.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\PAVANI\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\PAVANI\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",
