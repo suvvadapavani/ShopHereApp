@@ -1,0 +1,15 @@
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\bin\Debug\net8.0\ShopHere_ApplicationLayer.deps.json
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\bin\Debug\net8.0\ShopHere_ApplicationLayer.dll
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\bin\Debug\net8.0\ShopHere_ApplicationLayer.pdb
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\bin\Debug\net8.0\ShopHere_DomainLayer.dll
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\bin\Debug\net8.0\ShopHere_DomainLayer.pdb
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\obj\Debug\net8.0\ShopHere_ApplicationLayer.csproj.AssemblyReference.cache
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\obj\Debug\net8.0\ShopHere_ApplicationLayer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\obj\Debug\net8.0\ShopHere_ApplicationLayer.AssemblyInfoInputs.cache
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\obj\Debug\net8.0\ShopHere_ApplicationLayer.AssemblyInfo.cs
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\obj\Debug\net8.0\ShopHere_ApplicationLayer.csproj.CoreCompileInputs.cache
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\obj\Debug\net8.0\ShopHere.5C1BD72B.Up2Date
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\obj\Debug\net8.0\ShopHere_ApplicationLayer.dll
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\obj\Debug\net8.0\refint\ShopHere_ApplicationLayer.dll
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\obj\Debug\net8.0\ShopHere_ApplicationLayer.pdb
+C:\Users\PAVANI\Documents\Ecommerce application\Solution1\ShopHere_ApplicationLayer\obj\Debug\net8.0\ref\ShopHere_ApplicationLayer.dll
