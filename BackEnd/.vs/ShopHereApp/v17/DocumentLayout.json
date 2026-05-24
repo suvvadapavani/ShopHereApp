@@ -1,12 +1,37 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\ShopHereApp\\BackEnd\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B415861F-8286-44C7-B071-19AD0F323FFA}|ShopHere_APILayer\\ShopHere_APILayer.csproj|c:\\users\\pavani\\documents\\ecommerce application\\shophereapp\\backend\\shophere_apilayer\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{B415861F-8286-44C7-B071-19AD0F323FFA}|ShopHere_APILayer\\ShopHere_APILayer.csproj|solutionrelative:shophere_apilayer\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\ShopHereApp\\BackEnd\\ShopHere_APILayer\\appsettings.json",
+              "RelativeDocumentMoniker": "ShopHere_APILayer\\appsettings.json",
+              "ToolTip": "C:\\Users\\PAVANI\\Documents\\Ecommerce application\\ShopHereApp\\BackEnd\\ShopHere_APILayer\\appsettings.json",
+              "RelativeToolTip": "ShopHere_APILayer\\appsettings.json",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-24T04:57:38.344Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

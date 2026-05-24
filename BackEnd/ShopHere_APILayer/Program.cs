@@ -1,12 +1,19 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using ShopHere_ApplicationLayer.Service_Interfaces;
 using ShopHere_DomainLayer.Entities.Identity;
 using ShopHere_InfrastructureLayer;
+using ShopHere_InfrastructureLayer.Extensions;
+using ShopHere_InfrastructureLayer.IdentityErrors;
+using ShopHere_InfrastructureLayer.Services.AuthService;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ShopHereDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+//add services DI
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 
 // Add services to the container.
@@ -27,11 +34,17 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     options.User.RequireUniqueEmail = true;
 })
 .AddEntityFrameworkStores<ShopHereDbContext>()
+ .AddErrorDescriber<CustomIdentityErrorDescriber>()
 .AddDefaultTokenProviders();
 
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+
+
+//JWT authentication
+builder.Services.AddJwtAuthentication(builder.Configuration);
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
