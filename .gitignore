@@ -1,11 +1,10 @@
 # Node.js
 node_modules/
 dist/
-
-# Angular build output
 FrontEnd/ShopHereApp/dist/
 
 # ASP.NET Core build output
+
 bin/
 obj/
 
