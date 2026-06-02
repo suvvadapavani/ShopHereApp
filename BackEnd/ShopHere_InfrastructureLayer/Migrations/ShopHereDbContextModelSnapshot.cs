@@ -51,13 +51,13 @@ namespace ShopHere_InfrastructureLayer.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "dd1dec21-d6ea-45fb-8d3d-9fe071c03f66",
+                            Id = "c85e8031-4ccd-4411-837e-134cfe791d34",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
-                            Id = "c6b70398-80cc-4e6c-825f-3c9fad7e0727",
+                            Id = "151fb23b-95df-48df-b2d0-d74e8f97868e",
                             Name = "Customer",
                             NormalizedName = "CUSTOMER"
                         });
@@ -517,6 +517,38 @@ namespace ShopHere_InfrastructureLayer.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("ShopHere_DomainLayer.Entities.Identity.RefreshToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("Expires")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsRevoked")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RefreshTokens");
+                });
+
             modelBuilder.Entity("ShopHere_DomainLayer.Entities.Notifications.Notification", b =>
                 {
                     b.Property<int>("Id")
@@ -753,7 +785,7 @@ namespace ShopHere_InfrastructureLayer.Migrations
                     b.HasOne("ShopHere_DomainLayer.Entities.Catalog.Category", "Category")
                         .WithMany("Products")
                         .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Category");
@@ -828,6 +860,17 @@ namespace ShopHere_InfrastructureLayer.Migrations
                     b.Navigation("Product");
 
                     b.Navigation("Wishlist");
+                });
+
+            modelBuilder.Entity("ShopHere_DomainLayer.Entities.Identity.RefreshToken", b =>
+                {
+                    b.HasOne("ShopHere_DomainLayer.Entities.Identity.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ShopHere_DomainLayer.Entities.Notifications.Notification", b =>

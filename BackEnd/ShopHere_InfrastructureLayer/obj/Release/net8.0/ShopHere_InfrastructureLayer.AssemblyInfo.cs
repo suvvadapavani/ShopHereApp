@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ShopHere_InfrastructureLayer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+457daa0d6750a64055a76e9f9e1e3c051a08daee")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e56f7d4a63525f2de05b0a9e95f3a41162c47336")]
 [assembly: System.Reflection.AssemblyProductAttribute("ShopHere_InfrastructureLayer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ShopHere_InfrastructureLayer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
