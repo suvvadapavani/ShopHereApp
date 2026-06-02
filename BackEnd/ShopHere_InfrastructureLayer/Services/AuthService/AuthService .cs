@@ -1,95 +1,131 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.Data;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using ShopHere_ApplicationLayer.DTOs;
 using ShopHere_ApplicationLayer.Service_Interfaces;
 using ShopHere_DomainLayer.Entities.Identity;
-using System;
-using System.Collections.Generic;
+using ShopHere_InfrastructureLayer.Services.JWTHelper;
 using System.IdentityModel.Tokens.Jwt;
-using System.Linq;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace ShopHere_InfrastructureLayer.Services.AuthService
-{
-    public  class AuthService:IAuthService
+{ 
+    public class AuthService : IAuthService
     {
-        private readonly UserManager<ApplicationUser> _userManager;
-        private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly IConfiguration _configuration;
+        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly ShopHereDbContext _db;
+        private readonly JwtHelper _jwtHelper;
 
-        public AuthService(UserManager<ApplicationUser> userManager,
-                           SignInManager<ApplicationUser> signInManager,
-                           IConfiguration configuration)
+        public AuthService(IConfiguration configuration, UserManager<ApplicationUser> userManager, ShopHereDbContext db,JwtHelper jwtHelper)
         {
-            _userManager = userManager;
-            _signInManager = signInManager;
             _configuration = configuration;
+            _userManager = userManager;
+            _db = db;
+            _jwtHelper = jwtHelper;
         }
 
-        public async Task<AuthResponseDto> RegisterAsync(RegisterDto dto)
+       
+        // Register new user
+        public async Task<(AuthResponseDto jwt, RefreshToken refreshToken)> RegisterAsync(RegisterDto request)
         {
             var user = new ApplicationUser
             {
-                UserName = dto.Email,
-                Email = dto.Email,
-                FullName = dto.FullName,
-                Address = dto.Address
+                UserName = request.Email,
+                Email = request.Email,
+                FullName = request.FullName
             };
 
-            var result = await _userManager.CreateAsync(user, dto.Password);
+            var result = await _userManager.CreateAsync(user, request.Password);
+
             if (!result.Succeeded)
-                throw new Exception(string.Join(",", result.Errors.Select(e => e.Description)));
-
-            await _userManager.AddToRoleAsync(user, "Customer");
-
-            return await GenerateJwtToken(user);
-        }
-
-        public async Task<AuthResponseDto> LoginAsync(LoginDto dto)
-        {
-            var user = await _userManager.FindByEmailAsync(dto.Email);
-            if (user == null) throw new Exception("Invalid credentials");
-
-            var result = await _signInManager.CheckPasswordSignInAsync(user, dto.Password, false);
-            if (!result.Succeeded) throw new Exception("Invalid credentials");
-
-            return await GenerateJwtToken(user);
-        }
-
-        private async Task<AuthResponseDto> GenerateJwtToken(ApplicationUser user)
-        {
-            var jwtSettings = _configuration.GetSection("JwtSettings");
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings["Secret"]));
-            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-
-            var roles = await _userManager.GetRolesAsync(user);
-
-            var claims = new List<Claim>
-        {
-            new Claim(JwtRegisteredClaimNames.Sub, user.Email),
-            new Claim(ClaimTypes.NameIdentifier, user.Id),
-            new Claim(ClaimTypes.Name, user.FullName ?? user.Email)
-        };
-            claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
-
-            var token = new JwtSecurityToken(
-                issuer: jwtSettings["Issuer"],
-                audience: jwtSettings["Audience"],
-                claims: claims,
-                expires: DateTime.UtcNow.AddHours(2),
-                signingCredentials: creds);
-
-            return new AuthResponseDto
             {
-                Token = new JwtSecurityTokenHandler().WriteToken(token),
-                UserId = user.Id,
-                Email = user.Email,
-                Roles = roles
-            };
+                throw new Exception(string.Join(", ", result.Errors.Select(e => e.Description)));
+            }
 
+
+            // Assign Customer role
+            if (!await _userManager.IsInRoleAsync(user, "Customer"))
+            {
+                await _userManager.AddToRoleAsync(user, "Customer");
+            }
+
+            // Generate tokens
+            var jwt = await _jwtHelper.GenerateJwtToken(user);
+            var refreshToken = _jwtHelper.GenerateRefreshToken(user.Id); 
+
+            // Save refresh token in DB
+            _db.RefreshTokens.Add(refreshToken);
+            await _db.SaveChangesAsync();
+
+
+            return (jwt, refreshToken);
         }
+
+
+
+        // Login
+        public async Task<(AuthResponseDto jwt, RefreshToken refreshToken)?> LoginAsync(string email, string password)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+
+            // Case 1: User not found
+            if (user == null)
+            {
+                throw new Exception("User not found");
+            }
+
+            // Case 2: Invalid password
+            var validPassword = await _userManager.CheckPasswordAsync(user, password);
+            if (!validPassword)
+            {
+                throw new Exception("Invalid password");
+            }
+
+            // Case 3: Success
+            var jwt = await _jwtHelper.GenerateJwtToken(user);
+            var refreshToken = _jwtHelper.GenerateRefreshToken(user.Id);
+
+            _db.RefreshTokens.Add(refreshToken);
+            await _db.SaveChangesAsync();
+
+            return (jwt, refreshToken);
+        }
+
+        // Refresh
+        public async Task<(AuthResponseDto jwt, RefreshToken refreshToken)?> RefreshAsync(string refreshToken)
+        {
+            var storedToken = await _db.RefreshTokens.FirstOrDefaultAsync(t => t.Token == refreshToken);
+            if (storedToken == null || storedToken.IsRevoked || storedToken.Expires < DateTime.UtcNow)
+                return null;
+
+            var user = await _userManager.FindByIdAsync(storedToken.UserId);
+            var newJwt = await _jwtHelper.GenerateJwtToken(user);
+            var newRefreshToken = _jwtHelper.GenerateRefreshToken(user.Id);
+
+            storedToken.IsRevoked = true;
+            _db.RefreshTokens.Add(newRefreshToken);
+            await _db.SaveChangesAsync();
+
+            return (newJwt, newRefreshToken);
+        }
+
+        // Logout
+        public async Task<bool> LogoutAsync(string refreshToken)
+        {
+            var storedToken = await _db.RefreshTokens.FirstOrDefaultAsync(t => t.Token == refreshToken);
+            if (storedToken != null)
+            {
+                storedToken.IsRevoked = true;
+                await _db.SaveChangesAsync();
+            }
+            return true;
+        }
+
+       
     }
 }

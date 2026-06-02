@@ -10,8 +10,4 @@
     <ProjectReference Include="..\ShopHere_Domain\ShopHere_DomainLayer.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Repository-Interfaces\" />
-  </ItemGroup>
-
 </Project>

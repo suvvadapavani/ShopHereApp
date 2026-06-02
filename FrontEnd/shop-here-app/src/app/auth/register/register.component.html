@@ -1,0 +1,90 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h3 class="card-title text-center mb-4">Register</h3>
+
+          <form (ngSubmit)="register()" #registerForm="ngForm" novalidate>
+            <!-- Full Name -->
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+              <input type="text"
+                     id="fullName"
+                     [(ngModel)]="fullName"
+                     name="fullName"
+                     class="form-control"
+                     required
+                     #fullNameCtrl="ngModel"
+                     [ngClass]="{
+                       'is-invalid': fullNameCtrl.invalid && fullNameCtrl.touched,
+                       'is-valid': fullNameCtrl.valid && fullNameCtrl.touched
+                     }">
+              <div *ngIf="fullNameCtrl.invalid && fullNameCtrl.touched" class="invalid-feedback">
+                <small>Full name is required.</small>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+              <input type="email"
+                     id="email"
+                     [(ngModel)]="email"
+                     name="email"
+                     class="form-control"
+                     required
+                     email
+                     #emailCtrl="ngModel"
+                     [ngClass]="{
+                       'is-invalid': emailCtrl.invalid && emailCtrl.touched,
+                       'is-valid': emailCtrl.valid && emailCtrl.touched
+                     }">
+              <div *ngIf="emailCtrl.invalid && emailCtrl.touched" class="invalid-feedback">
+                <small *ngIf="emailCtrl.errors?.['required']">Email is required.</small>
+                <small *ngIf="emailCtrl.errors?.['email']">Please enter a valid email.</small>
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+              <input type="password"
+                     id="password"
+                     [(ngModel)]="password"
+                     name="password"
+                     class="form-control"
+                     required
+                     minlength="6"
+                     #passwordCtrl="ngModel"
+                     [ngClass]="{
+                       'is-invalid': passwordCtrl.invalid && passwordCtrl.touched,
+                       'is-valid': passwordCtrl.valid && passwordCtrl.touched
+                     }">
+              <div *ngIf="passwordCtrl.invalid && passwordCtrl.touched" class="invalid-feedback">
+                <small *ngIf="passwordCtrl.errors?.['required']">Password is required.</small>
+                <small *ngIf="passwordCtrl.errors?.['minlength']">Password must be at least 6 characters.</small>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary" [disabled]="registerForm.invalid">Register</button>
+            </div>
+          </form>
+
+          <!-- Error -->
+          <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+            {{ errorMessage }}
+          </div>
+
+          <!-- Link to Login -->
+          <p class="text-center mt-3">
+            Already have an account?
+            <a routerLink="/login" class="text-decoration-none">Login here</a>
+          </p>
+        </div> <!-- card-body -->
+      </div> <!-- card -->
+    </div> <!-- col -->
+  </div> <!-- row -->
+</div> <!-- container -->

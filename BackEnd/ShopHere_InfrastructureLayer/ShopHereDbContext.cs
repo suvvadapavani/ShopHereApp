@@ -42,10 +42,19 @@ namespace ShopHere_InfrastructureLayer
 
         // Notifications
         public DbSet<Notification> Notifications { get; set; }
+        //Refresh token
+
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+            // Category ↔ Product (One-to-Many)
+            builder.Entity<Product>()
+                .HasOne(p => p.Category)
+                .WithMany(c => c.Products)
+                .HasForeignKey(p => p.CategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             // 🔹 Order ↔ ApplicationUser (One-to-Many)
             builder.Entity<Order>()
